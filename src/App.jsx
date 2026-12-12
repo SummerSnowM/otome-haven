@@ -1,13 +1,14 @@
 import { Navbar, Container, Nav, OverlayTrigger, Tooltip } from 'react-bootstrap';
 import { Routes, Route, BrowserRouter, Link, Outlet } from 'react-router-dom';
-import { useContext, useEffect } from 'react';
-import { Provider, useDispatch, useSelector } from 'react-redux';
+import { useContext } from 'react';
+import { Provider  } from 'react-redux';
+import { useClerk } from '@clerk/react';
 import store from './store'
 import { AuthProvider } from './components/AuthProvider';
-import { AuthContext } from './components/AuthProvider';
+import { AuthContext } from './contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { getAuth } from 'firebase/auth'
-import { fetchUser } from './features/usersSlice';
+    // import { getAuth } from 'firebase/auth'
+    // import { fetchUser } from './features/usersSlice';
 
 import AuthPage from './pages/AuthPage';
 import News from './pages/News';
@@ -27,17 +28,24 @@ export const BASE_URL = `https://otome-haven-api.vercel.app`;
 function Layout() {
     const { currentUser } = useContext(AuthContext);
     const navigate = useNavigate();
-    const auth = getAuth();
-    const dispatch = useDispatch();
-    const users = useSelector((state) => state.users.users);
+    // const auth = getAuth();
+    // const dispatch = useDispatch();
+    // const users = useSelector((state) => state.users.users);
+    const { signOut } = useClerk();
 
-    useEffect(() => {
-        if (currentUser?.uid) {
-            dispatch(fetchUser({ userId: currentUser?.uid }));
-        }
-    }, [currentUser, dispatch]);
+    const accountLabel =
+        currentUser?.username ||
+        currentUser?.fullName ||
+        currentUser?.primaryEmailAddress?.emailAddress ||
+        'Account';
 
-    console.log(users);
+    // useEffect(() => {
+    //     if (currentUser?.uid) {
+    //         dispatch(fetchUser({ userId: currentUser?.uid }));
+    //     }
+    // }, [currentUser, dispatch]);
+
+    // console.log(users);
 
     return (
         <>
@@ -53,28 +61,27 @@ function Layout() {
                             <Nav.Link as={Link} to='/memories'><strong>Memories</strong></Nav.Link>
                             <Nav.Link as={Link} to='/games'><strong>Library</strong></Nav.Link>
                             <Nav.Link as={Link} to='/tracker'><strong>Tracker</strong></Nav.Link>
-                            <OverlayTrigger
-                                placement="bottom"
-                                overlay={
-                                    currentUser && users ? (
-                                        <Tooltip id="logout-tooltip">Logout</Tooltip>
-                                    ) : (
-                                        <></>
-                                    )
-                                }
-                            >
-                                <Nav.Link
-                                    onClick={() => {
-                                        if (currentUser) {
-                                            auth.signOut().then(() => navigate('/login'));
-                                        } else {
-                                            navigate('/login');
-                                        }
-                                    }}
+                            {currentUser ? (
+                                <OverlayTrigger
+                                    placement="bottom"
+                                    overlay={<Tooltip id="logout-tooltip">Logout</Tooltip>}
                                 >
-                                    <strong>{currentUser ? (Array.isArray(users) ? `${users[0]?.username}` : users?.username) : 'Login'}</strong>
+                                    <Nav.Link
+                                        onClick={async () => {
+                                            await signOut();
+                                            navigate('/login');
+                                        }}
+                                    >
+                                        <strong>{accountLabel}</strong>
+                                    </Nav.Link>
+                                </OverlayTrigger>
+                            ) : (
+                                <Nav.Link
+                                    onClick={() => navigate('/login')}
+                                >
+                                    <strong>Login</strong>
                                 </Nav.Link>
-                            </OverlayTrigger>
+                            )}
                         </Nav>
                     </Navbar.Collapse>
                 </Container>

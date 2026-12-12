@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import axios from 'axios';
 import { fetchImage } from '../features/usersSlice';
 import { BASE_URL } from '../App';
-import { AuthContext } from '../components/AuthProvider';
+import { AuthContext } from '../contexts/AuthContext';
 import { Navigate } from 'react-router-dom';
 
 import AddGame from '../components/games/AddGame';

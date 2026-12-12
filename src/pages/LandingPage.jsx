@@ -24,7 +24,7 @@ export default function LandingPage() {
                     <Col className='mt-2 rounded-3'>
                         <Card style={{ backgroundColor: '#FFF7F3', border: 'transparent' }}>
                             <Card.Body>
-                                <i class="bi bi-calendar2-week-fill" style={{ fontSize: '60px' }}></i>
+                                <i className="bi bi-calendar2-week-fill" style={{ fontSize: '60px' }}></i>
                             </Card.Body>
                             <Card.Text>
                                 Latest news is updated to track what games are coming up in the current year
@@ -34,7 +34,7 @@ export default function LandingPage() {
                     <Col className='mt-2 rounded-3'>
                         <Card style={{ backgroundColor: '#FFF7F3', border: 'transparent' }}>
                             <Card.Body>
-                                <i class="bi bi-nintendo-switch" style={{ fontSize: '60px' }}></i>
+                                <i className="bi bi-nintendo-switch" style={{ fontSize: '60px' }}></i>
                             </Card.Body>
                             <Card.Text>
                                 All games that you have played and characters you have met will be recorded and displayed in this section to help you remember and reminisce
@@ -44,7 +44,7 @@ export default function LandingPage() {
                     <Col className='mt-2 rounded-3'>
                         <Card style={{ backgroundColor: '#FFF7F3', border: 'transparent' }}>
                             <Card.Body>
-                                <i class="bi bi-book-fill" style={{ fontSize: '60px' }}></i>
+                                <i className="bi bi-book-fill" style={{ fontSize: '60px' }}></i>
                             </Card.Body>
                             <Card.Text>
                                 Add new games and characters to list down your opinions and review them
@@ -54,7 +54,7 @@ export default function LandingPage() {
                     <Col className='mt-2 rounded-3'>
                         <Card style={{ backgroundColor: '#FFF7F3', border: 'transparent' }}>
                             <Card.Body>
-                                <i class="bi bi-journal-bookmark-fill" style={{ fontSize: '60px' }}></i>
+                                <i className="bi bi-journal-bookmark-fill" style={{ fontSize: '60px' }}></i>
                             </Card.Body>
                             <Card.Text>
                                 For completionists who strive to 100% complete each game, this tracker allows you to record down each route as you explore along the way.

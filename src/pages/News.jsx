@@ -4,7 +4,7 @@ import { Navigate } from "react-router-dom";
 import axios from 'axios';
 
 import LatestGame from "../components/news/LatestGame";
-import { AuthContext } from "../components/AuthProvider";
+import { AuthContext } from "../contexts/AuthContext";
 
 export default function News() {
     const { currentUser } = useContext(AuthContext);

@@ -1,7 +1,7 @@
 import { Modal, Button, Form } from 'react-bootstrap';
 import { useState, useContext } from 'react';
 
-import { AuthContext } from '../AuthProvider';
+import { AuthContext } from '../../contexts/AuthContext';
 import { useDispatch } from 'react-redux';
 import { saveGame } from '../../features/usersSlice';
 import axios from 'axios';
