@@ -16,3 +16,61 @@
 .custom-tabs .nav-tabs {
     border-bottom: none !important;
 }
+
+body {
+    background-image: url('./assets/otome-haven.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    min-height: 100vh;
+}
+
+/* News Content */
+.game-card {
+    background-color: #FFF7F3;
+}
+
+.game-cover-frame {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #FCE8EE;
+}
+
+.game-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.game-cover-placeholder {
+    padding: 1rem;
+    color: #6c757d;
+    text-align: center;
+}
+
+/* always reserve 2 lines, so dates and buttons line up */
+.game-title {
+    min-height: 2.4em;
+    line-height: 1.2;
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.btn.game-button {
+    --bs-btn-bg: #E6B2BA;
+    --bs-btn-hover-bg: #d99aa4;
+    --bs-btn-active-bg: #d99aa4;
+    --bs-btn-color: white;
+    --bs-btn-hover-color: white;
+    --bs-btn-active-color: white;
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-border-color: transparent;
+}

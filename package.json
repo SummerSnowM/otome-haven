@@ -11,7 +11,7 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@clerk/react": "^6.22.1",
+    "@clerk/react": "^6.22.4",
     "@coreui/icons": "^3.0.1",
     "@coreui/icons-react": "^2.3.0",
     "@coreui/react-pro": "^5.23.1",

@@ -5,7 +5,7 @@ export default function LandingPage() {
     return (
         <>
             <Container className='mt-5 mb-5'>
-                <h1 style={{ color: '#E6B2BA' }} className='text-center'>Welcome to Otome Haven</h1>
+                <h1 style={{ color: '#662C39' }} className='text-center'>Welcome to Otome Haven</h1>
                 <br />
                 <Row className='w-100'>
                     <Col xs={12} md={5}>
