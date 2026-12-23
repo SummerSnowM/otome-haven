@@ -1,0 +1,120 @@
+.landing-image {
+    border-radius: 16px !important;
+    border: 4px solid #C99A9E !important;
+    outline: 1px solid rgba(255, 255, 255, 0.75);
+    outline-offset: -3px;
+    box-shadow: 0 8px 20px rgba(70, 50, 60, 0.22) !important;
+}
+
+.landing-title {
+    font-family: "'Playfair Display', Georgia, serif";
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #3A232B;
+}
+
+.landing-introduction {
+    font-family: "'Poppins', sans-serif";
+    font-size: 1.2rem;
+    color: #4F353E;
+}
+
+.btn.btn-otome {
+    --bs-btn-color: #8c2f48;
+    --bs-btn-border-color: #b4536b;
+
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #c4496a;
+    --bs-btn-hover-border-color: #c4496a;
+
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #ad3b5a;
+    --bs-btn-active-border-color: #ad3b5a;
+
+    --bs-btn-focus-shadow-rgb: 196, 73, 106;
+
+    border-width: 1.5px;
+    border-radius: 50rem;
+    padding: 8px 24px;
+}
+
+.btn.btn-otome:hover {
+    box-shadow: 0 4px 12px rgba(196, 73, 106, 0.35);
+}
+
+.line {
+    border: none;
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(to right,
+            transparent,
+            rgba(195, 145, 152, 0.45) 15%,
+            rgba(195, 145, 152, 0.45) 85%,
+            transparent);
+    opacity: 1 !important;
+    margin: 2.5rem auto;
+}
+
+/* Features card */
+
+FeatureCards · CSS .feature-section {
+    border-top: 1px solid #ecc9cf;
+    padding: 28px 0 20px;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* .card is included so these rules win over Bootstrap's defaults */
+.feature-card.card {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(150, 70, 90, 0.14);
+}
+
+.feature-card .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px;
+    color: #2b1820;
+}
+
+.feature-card .card-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.feature-card .card-text {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    max-width: 34ch;
+}
+
+/* Icons */
+.feature-icon {
+    width: 66px;
+    height: 66px;
+    margin-bottom: 20px;
+    fill: none;
+    stroke: #c4706f;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.feature-icon .tint {
+    fill: #f7d3d3;
+}
+
+.feature-icon .solid {
+    fill: #fffafa;
+}
+
+.feature-icon text {
+    fill: #a94f54;
+    stroke: none;
+    font-size: 9px;
+    font-weight: 700;
+    text-anchor: middle;
+}

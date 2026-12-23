@@ -1,14 +1,14 @@
 import { Navbar, Container, Nav, OverlayTrigger, Tooltip } from 'react-bootstrap';
 import { Routes, Route, BrowserRouter, Link, Outlet } from 'react-router-dom';
 import { useContext } from 'react';
-import { Provider  } from 'react-redux';
+import { Provider } from 'react-redux';
 import { useClerk } from '@clerk/react';
 import store from './store'
 import { AuthProvider } from './components/AuthProvider';
 import { AuthContext } from './contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
-    // import { getAuth } from 'firebase/auth'
-    // import { fetchUser } from './features/usersSlice';
+// import { getAuth } from 'firebase/auth'
+// import { fetchUser } from './features/usersSlice';
 
 import AuthPage from './pages/AuthPage';
 import News from './pages/News';
@@ -49,24 +49,24 @@ function Layout() {
 
     return (
         <>
-            <Navbar expand='md' style={{ backgroundColor: '#E6B2BA' }}>
+            <Navbar expand="md" className="navbar">
                 <Container>
-                    <Navbar.Brand as={Link} to='/'><strong>Otome Haven</strong></Navbar.Brand>
-
+                    <Navbar.Brand className="navbar-title" as={Link} to='/'><strong>Otome Haven 🌸</strong></Navbar.Brand>
                     <Navbar.Toggle aria-controls='main-navbar' />
-
-                    <Navbar.Collapse id='main-navbar'>
-                        <Nav className='me-auto'>
-                            <Nav.Link as={Link} to='/news'><strong>News</strong></Nav.Link>
-                            <Nav.Link as={Link} to='/memories'><strong>Memories</strong></Nav.Link>
-                            <Nav.Link as={Link} to='/games'><strong>Library</strong></Nav.Link>
-                            <Nav.Link as={Link} to='/tracker'><strong>Tracker</strong></Nav.Link>
+                    <Navbar.Collapse className='justify-content-end' id='main-navbar'>
+                        <Nav>
+                            <Nav.Link className="navbar-tabs" as={Link} to='/news'><strong>News</strong></Nav.Link>
+                            <Nav.Link className="navbar-tabs" as={Link} to='/memories'><strong>Memories</strong></Nav.Link>
+                            <Nav.Link className="navbar-tabs" as={Link} to='/games'><strong>Library</strong></Nav.Link>
+                            <Nav.Link className="navbar-tabs" as={Link} to='/tracker'><strong>Tracker</strong></Nav.Link>
                             {currentUser ? (
                                 <OverlayTrigger
+                                    className="navbar-tabs"
                                     placement="bottom"
                                     overlay={<Tooltip id="logout-tooltip">Logout</Tooltip>}
                                 >
                                     <Nav.Link
+                                        className="navbar-tabs"
                                         onClick={async () => {
                                             await signOut();
                                             navigate('/login');
@@ -77,6 +77,7 @@ function Layout() {
                                 </OverlayTrigger>
                             ) : (
                                 <Nav.Link
+                                    className="navbar-tabs"
                                     onClick={() => navigate('/login')}
                                 >
                                     <strong>Login</strong>

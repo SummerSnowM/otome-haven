@@ -74,3 +74,27 @@ body {
     --bs-btn-hover-border-color: transparent;
     --bs-btn-active-border-color: transparent;
 }
+
+/* Navbar */
+.navbar {
+    background-color: rgba(252, 238, 240, 0.8) !important;
+    border-bottom: 1px solid #FFFFFF !important;
+}
+
+.navbar-title {
+    font-family: "'Playfair Display', Georgia, serif";
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333333 !important;
+}
+
+.navbar-tabs {
+    font-family: "'Poppins', sans-serif";
+    color: #333333 !important;
+}
+
+.navbar-tabs:hover {
+    color: #E07A9B !important;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 0.5rem;
+}
