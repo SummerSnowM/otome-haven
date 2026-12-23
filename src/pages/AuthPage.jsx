@@ -30,7 +30,7 @@
 
 
 //     useEffect(() => {
-//         if (currentUser) return navigate('/news');
+//         if (currentUser) return navigate('/releases');
 //     }, [currentUser, navigate])
 
 //     //new user

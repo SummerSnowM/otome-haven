@@ -1,5 +1,5 @@
 import { Navbar, Container, Nav, OverlayTrigger, Tooltip } from 'react-bootstrap';
-import { Routes, Route, BrowserRouter, Link, Outlet } from 'react-router-dom';
+import { Routes, Route, BrowserRouter, Link, Outlet, Navigate } from 'react-router-dom';
 import { useContext } from 'react';
 import { Provider } from 'react-redux';
 import { useClerk } from '@clerk/react';
@@ -11,7 +11,7 @@ import { useNavigate } from 'react-router-dom';
 // import { fetchUser } from './features/usersSlice';
 
 import AuthPage from './pages/AuthPage';
-import News from './pages/News';
+import Releases from './pages/Releases';
 import Library from './pages/Library';
 import Memories from './pages/Memories';
 import Characters from './pages/Characters';
@@ -55,7 +55,7 @@ function Layout() {
                     <Navbar.Toggle aria-controls='main-navbar' />
                     <Navbar.Collapse className='justify-content-end' id='main-navbar'>
                         <Nav>
-                            <Nav.Link className="navbar-tabs" as={Link} to='/news'><strong>News</strong></Nav.Link>
+                            <Nav.Link className="navbar-tabs" as={Link} to='/releases'><strong>Releases</strong></Nav.Link>
                             <Nav.Link className="navbar-tabs" as={Link} to='/memories'><strong>Memories</strong></Nav.Link>
                             <Nav.Link className="navbar-tabs" as={Link} to='/games'><strong>Library</strong></Nav.Link>
                             <Nav.Link className="navbar-tabs" as={Link} to='/tracker'><strong>Tracker</strong></Nav.Link>
@@ -110,7 +110,8 @@ export default function App() {
                                 <Route path='tracker/:userId/:gameId/:id' element={<GameTrack />} />
                                 <Route path='tracker/:id' element={<CharacterTrack />} />
                                 <Route path='characters/:userId/:gameId/:imgId' element={<Characters />} />
-                                <Route path='news' element={<News />} />
+                                <Route path='releases' element={<Releases />} />
+                                <Route path='news' element={<Navigate to='/releases' replace />} />
                             </Route>
                             <Route path='*' element={<ErrorPage />} />
                         </Routes>

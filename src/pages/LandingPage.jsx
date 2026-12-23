@@ -49,7 +49,7 @@ const TrackerIcon = () => (
 const features = [
     {
         title: 'Upcoming Releases',
-        text: 'Latest news updated to track what games are coming up in the current year.',
+        text: 'Latest releases updated to track what games are coming up in the current year.',
         icon: CalendarIcon,
     },
     {
@@ -85,7 +85,7 @@ export default function LandingPage() {
                         </p>
                         <div className='d-flex flex-wrap gap-4'>
                             <Button variant="otome">Start Tracking</Button>
-                            <Button variant="otome">Explore News</Button>
+                            <Button variant="otome">Explore Releases</Button>
                         </div>
                     </Col>
                 </Row>

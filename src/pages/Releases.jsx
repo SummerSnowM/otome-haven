@@ -2,13 +2,14 @@ import { useState, useEffect, useContext } from "react";
 import { Container, Row, Col, Spinner } from 'react-bootstrap';
 import { Navigate } from "react-router-dom";
 import axios from 'axios';
+import '../css/Releases.css';
 
-import LatestGame from "../components/news/LatestGame";
+import LatestRelease from "../components/releases/LatestRelease";
 import { AuthContext } from "../contexts/AuthContext";
 
 const VNDB_URL = 'https://api.vndb.org/kana/vn';
 
-export default function News() {
+export default function Releases() {
     const { currentUser } = useContext(AuthContext);
     const [latestGames, setLatestGames] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -44,14 +45,14 @@ export default function News() {
 
     const renderGames = () => {
         if (loading) return <Spinner style={{ color: '#E6B2BA' }} animation="border" />;
-        if (error) return <p>Couldn’t load the games. Please refresh the page.</p>;
-        if (latestGames.length === 0) return <p>No games found.</p>;
+        if (error) return <p className='text-center releases-description'>Couldn’t load the games. Please refresh the page.</p>;
+        if (latestGames.length === 0) return <p className='text-center releases-description'>No games found.</p>;
 
         return (
-            <Row xs={3} className="g-3 w-100">
+            <Row xs={1} md={2} lg={3} className="g-3 w-100 mx-0">
                 {latestGames.map((game) => (
                     <Col key={game.id}>
-                        <LatestGame game={game} />
+                        <LatestRelease game={game} />
                     </Col>
                 ))}
             </Row>
@@ -60,7 +61,8 @@ export default function News() {
 
     return (
         <Container className='mt-4 mb-4'>
-            <h1 className='text-center' style={{ color: '#662C39' }}>Latest Otomate Games</h1>
+            <h1 className='text-center releases-title'>Upcoming Releases</h1>
+            <p className='text-center releases-description'>Discover and track the upcoming otome games on Nintendo Switch</p>
             <div className='d-flex justify-content-center mt-3'>
                 {renderGames()}
             </div>
