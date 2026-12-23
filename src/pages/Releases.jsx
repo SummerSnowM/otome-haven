@@ -1,13 +1,13 @@
 import { useState, useEffect, useContext } from "react";
 import { Container, Row, Col, Spinner } from 'react-bootstrap';
 import { Navigate } from "react-router-dom";
+import { VNDB_URL } from '../App';
 import axios from 'axios';
 import '../css/Releases.css';
+import '../App.css';
 
 import LatestRelease from "../components/releases/LatestRelease";
 import { AuthContext } from "../contexts/AuthContext";
-
-const VNDB_URL = 'https://api.vndb.org/kana/vn';
 
 export default function Releases() {
     const { currentUser } = useContext(AuthContext);
@@ -45,7 +45,7 @@ export default function Releases() {
 
     const renderGames = () => {
         if (loading) return <Spinner style={{ color: '#E6B2BA' }} animation="border" />;
-        if (error) return <p className='text-center releases-description'>Couldn’t load the games. Please refresh the page.</p>;
+        if (error) return <p className='text-center description'>Couldn’t load the games. Please refresh the page.</p>;
         if (latestGames.length === 0) return <p className='text-center releases-description'>No games found.</p>;
 
         return (
@@ -61,8 +61,8 @@ export default function Releases() {
 
     return (
         <Container className='mt-4 mb-4'>
-            <h1 className='text-center releases-title'>Upcoming Releases</h1>
-            <p className='text-center releases-description'>Discover and track the upcoming otome games on Nintendo Switch</p>
+            <h1 className='text-center title'>Upcoming Releases</h1>
+            <p className='text-center description'>Discover and track the upcoming otome games on Nintendo Switch</p>
             <div className='d-flex justify-content-center mt-3'>
                 {renderGames()}
             </div>

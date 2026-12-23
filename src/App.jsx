@@ -21,9 +21,11 @@ import LandingPage from './pages/LandingPage';
 import Tracker from './pages/Tracker';
 import GameTrack from './pages/GameTrack';
 import CharacterTrack from './pages/CharacterTrack';
+import GameCollection from './pages/GameCollection';
 import ErrorPage from './pages/ErrorPage';
 
 export const BASE_URL = `https://otome-haven-api.vercel.app`;
+export const VNDB_URL = `https://api.vndb.org/kana/vn`;
 
 function Layout() {
     const { currentUser } = useContext(AuthContext);
@@ -59,6 +61,7 @@ function Layout() {
                             <Nav.Link className="navbar-tabs" as={Link} to='/memories'><strong>Memories</strong></Nav.Link>
                             <Nav.Link className="navbar-tabs" as={Link} to='/games'><strong>Library</strong></Nav.Link>
                             <Nav.Link className="navbar-tabs" as={Link} to='/tracker'><strong>Tracker</strong></Nav.Link>
+                            <Nav.Link className="navbar-tabs" as={Link} to='/collection'><strong>Collection</strong></Nav.Link>
                             {currentUser ? (
                                 <OverlayTrigger
                                     className="navbar-tabs"
@@ -112,6 +115,7 @@ export default function App() {
                                 <Route path='characters/:userId/:gameId/:imgId' element={<Characters />} />
                                 <Route path='releases' element={<Releases />} />
                                 <Route path='news' element={<Navigate to='/releases' replace />} />
+                                <Route path='collection' element={<GameCollection />} />
                             </Route>
                             <Route path='*' element={<ErrorPage />} />
                         </Routes>
