@@ -13,6 +13,13 @@ const PLATFORMS = {
 };
 const PETALS = [0, 72, 144, 216, 288];
 
+// Removes VNDB formatting codes and hidden spoiler text
+const cleanText = (text) => (text || '')
+    .replace(/\[spoiler\][\s\S]*?\[\/spoiler\]/gi, '')
+    .replace(/\[url=[^\]]*\]|\[\/url\]/gi, '')
+    .replace(/\[\/?(b|i|u|s|quote|code|raw)\]/gi, '')
+    .trim();
+
 // Fetch Characters and Games from search result
 async function findGame(search, signal) {
     const { data } = await axios.post(`${VNDB_URL}/vn`, {
@@ -43,6 +50,7 @@ async function findGame(search, signal) {
     const characters = new Map();
     (vn.va || []).forEach(({ character, staff }) => {
         const info = detailsById.get(character.id);
+        if (!info?.vns.some((v) => v.id === vn.id && v.role === 'primary')) return;
         const personality = (info?.traits || [])
             .filter((t) => t.group_name === 'Personality')
             .map((t) => t.name)
@@ -52,7 +60,7 @@ async function findGame(search, signal) {
             name: character.name,
             voice_actor: staff.name,
             personality,
-            description: info?.description,
+            description: cleanText(info?.description),
         });
     });
 
@@ -74,7 +82,7 @@ async function findGame(search, signal) {
             .sort((a, b) => b.rating - a.rating)
             .slice(0, 3)
             .map((t) => t.name),
-        synopsis: vn.description || '',
+        synopsis: cleanText(vn.description) || "",
         routes,
         characters: [...characters.values()],
     };
