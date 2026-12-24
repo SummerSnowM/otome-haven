@@ -32,7 +32,7 @@ export default function Releases() {
             reverse: true
         };
 
-        axios.post(VNDB_URL, data)
+        axios.post(`${VNDB_URL}/vn`, data)
             .then((response) => setLatestGames(response.data.results))
             .catch((err) => {
                 console.error(err);

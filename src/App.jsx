@@ -25,7 +25,8 @@ import GameCollection from './pages/GameCollection';
 import ErrorPage from './pages/ErrorPage';
 
 export const BASE_URL = `https://otome-haven-api.vercel.app`;
-export const VNDB_URL = `https://api.vndb.org/kana/vn`;
+export const VNDB_URL = `https://api.vndb.org/kana`;
+export const BASE_URL_DEV = `http://localhost:5000`;
 
 function Layout() {
     const { currentUser } = useContext(AuthContext);

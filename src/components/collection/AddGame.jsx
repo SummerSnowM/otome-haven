@@ -1,21 +1,23 @@
-import { Modal, Button, Spinner } from 'react-bootstrap';
+import { Container, Modal, Button, Spinner } from 'react-bootstrap';
 import { Search, People, Calendar, Display, Star, StarFill, Stars } from 'react-bootstrap-icons';
 import { useState, useEffect } from 'react';
+import { useAuth } from '@clerk/react';
+import Notification from '../Notification.jsx';
 import axios from 'axios';
 
-const VNDB_URL = 'https://api.vndb.org/kana';
-
+import { VNDB_URL, BASE_URL_DEV } from '../../App.jsx';
 const STATUSES = ['Playing', 'Completed', 'Backlog'];
-const PETALS = [0, 72, 144, 216, 288];
 const PLATFORMS = {
     win: 'Windows', mac: 'macOS', lin: 'Linux', web: 'Web', ios: 'iOS', and: 'Android',
     psp: 'PSP', psv: 'PS Vita', ps3: 'PS3', ps4: 'PS4', ps5: 'PS5', swi: 'Nintendo Switch',
 };
+const PETALS = [0, 72, 144, 216, 288];
 
+// Fetch Characters and Games from search result
 async function findGame(search, signal) {
     const { data } = await axios.post(`${VNDB_URL}/vn`, {
         filters: ['search', '=', search],
-        fields: 'title, alttitle, released, image.url, developers.name, tags.name, tags.rating, tags.spoiler, tags.category, platforms, description, va.staff.name, va.character.name, va.character.traits.name, va.character.traits.group_name',
+        fields: 'title, alttitle, released, image.url, developers.name, tags.name, tags.rating, tags.spoiler, tags.category, platforms, description, va.staff.name, va.character.id, va.character.name',
         sort: 'searchrank',
         results: 1,
     }, { signal });
@@ -23,27 +25,41 @@ async function findGame(search, signal) {
     const vn = data.results[0];
     if (!vn) return null;
 
+    // Character details and roles come from a separate request
+    const details = await axios.post(`${VNDB_URL}/character`, {
+        filters: ['vn', '=', ['id', '=', vn.id]],
+        fields: 'name, description, vns.id, vns.role, traits.name, traits.group_name',
+        results: 100,
+    }, { signal })
+        .then((res) => res.data.results)
+        .catch((error) => {
+            if (!signal.aborted) console.error('VNDB /character failed:', error.response?.data || error.message);
+            return [];
+        });
+
+    const detailsById = new Map(details.map((c) => [c.id, c]));
+
     // One entry per character (a character can have more than one voice actor)
     const characters = new Map();
-    (vn.va || []).forEach((vaItem) => {
-        const personality = (vaItem.character.traits || [])
+    (vn.va || []).forEach(({ character, staff }) => {
+        const info = detailsById.get(character.id);
+        const personality = (info?.traits || [])
             .filter((t) => t.group_name === 'Personality')
             .map((t) => t.name)
             .join(', ');
 
-        characters.set(vaItem.character.id, { name: vaItem.character.name, personality });
+        characters.set(character.id, {
+            name: character.name,
+            voice_actor: staff.name,
+            personality,
+            description: info?.description,
+        });
     });
 
     // Routes are estimated from the game's primary characters
-    const routes = await axios.post(`${VNDB_URL}/character`, {
-        filters: ['vn', '=', ['id', '=', vn.id]],
-        fields: 'name, vns.id, vns.role',
-        results: 100,
-    }, { signal })
-        .then((res) => res.data.results
-            .filter((c) => c.vns.some((v) => v.id === vn.id && v.role === 'primary'))
-            .map((c) => c.name))
-        .catch(() => []);
+    const routes = details
+        .filter((c) => c.vns.some((v) => v.id === vn.id && v.role === 'primary'))
+        .map((c) => c.name);
 
     return {
         id: vn.id,
@@ -85,14 +101,22 @@ function Blossoms() {
     );
 }
 
-export default function AddGame({ showModal, closeModal }) {
+export default function AddGame({ showModal, closeModal, onGameAdded }) {
+    const { userId } = useAuth();
     const [query, setQuery] = useState('');
     const [game, setGame] = useState(null);
     const [searchState, setSearchState] = useState('idle'); // idle | loading | empty | error
     const [status, setStatus] = useState('Playing');
     const [rating, setRating] = useState(0);
+    const [saving, setSaving] = useState(false);
 
-    // Search 600ms after the user stops typing
+    const [showToast, setShowToast] = useState(false);
+    const [message, setMessage] = useState("");
+
+    const handleOpenToast = () => setShowToast(true);
+    const handleCloseToast = () => setShowToast(false);
+
+    // Search Game 600ms after the user stops typing
     useEffect(() => {
         const search = query.trim();
         if (search.length < 2) return;
@@ -132,100 +156,156 @@ export default function AddGame({ showModal, closeModal }) {
         setRating(0);
     };
 
-    const handleSubmitGame = () => {
-        if (!game) return;
-        // TODO: save to your backend here before updating the list
-        closeModal();
+    // Don't let the modal close while a save is running
+    const handleClose = () => {
+        if (!saving) closeModal();
+    };
+
+    // Add Game and Character to Backend
+    const handleSubmitGame = async () => {
+        if (!game || saving) return;
+        setSaving(true);
+        let gameSaved = false;
+
+        try {
+            // 1) Save Game to Game Collection
+            // Game Data
+            const gameData = {
+                name: game.title,
+                developer: game.developer,
+                genre: game.genre.join(', ') || 'Unknown',
+                platform: game.platform.join(', ') || 'Unknown',
+                synopsis: game.synopsis || 'No synopsis available.',
+                user_id: userId,
+                rating,
+                status,
+            }
+            const gameRequest = await axios.post(`${BASE_URL_DEV}/games`, gameData);
+            gameSaved = true;
+
+            // 2) Save Characters to Backend
+            // Character Data
+            const characterData = {
+                characters: game.characters.map((c) => ({
+                    name: c.name,
+                    voice_actor: c.voice_actor,
+                    personality: c.personality || "Unknown",
+                    description: c.description || "Unknown",
+                })),
+                game_id: gameRequest.data.data,
+                rating: 0,
+            }
+            await axios.post(`${BASE_URL_DEV}/characters`, characterData);
+            setMessage("Game and Characters added to collection successfully.");
+        } catch (error) {
+            console.error(error);
+            setMessage(gameSaved
+                ? "Game added, but its characters could not be saved."
+                : "Failed to add game to collection. Please try again.");
+        } finally {
+            setSaving(false);
+            handleOpenToast();
+
+            // 3) Refresh and close only after the requests have finished
+            if (gameSaved) {
+                onGameAdded?.();
+                closeModal();
+            }
+        }
     };
 
     return (
-        <Modal
-            show={showModal}
-            onHide={closeModal}
-            onExited={resetForm}
-            centered
-            dialogClassName='agm-dialog'
-            contentClassName='agm-content'
-            backdropClassName='agm-backdrop'
-        >
-            <Blossoms />
+        <Container>
+            <Modal
+                show={showModal}
+                onHide={handleClose}
+                onExited={resetForm}
+                centered
+                dialogClassName='agm-dialog'
+                contentClassName='agm-content'
+                backdropClassName='agm-backdrop'
+            >
+                <Blossoms />
 
-            <Modal.Header closeButton>
-                <Modal.Title>Add Game to Library</Modal.Title>
-            </Modal.Header>
+                <Modal.Header closeButton>
+                    <Modal.Title>Add Game to Library</Modal.Title>
+                </Modal.Header>
 
-            <Modal.Body>
-                <div className='agm-search'>
-                    <Search />
-                    <input value={query} onChange={handleQueryChange} aria-label='Game title' placeholder='Type a game title' />
-                    {searchState === 'loading' && <Spinner animation='border' size='sm' />}
-                </div>
-
-                {searchState === 'empty' && <p className='small'>No game found. Try another title.</p>}
-                {searchState === 'error' && <p className='small text-danger'>Search failed. Change the title to try again.</p>}
-
-                {game && (
-                    <div className='agm-card'>
-                        {game.coverUrl ? (
-                            <img className='agm-cover' src={game.coverUrl} alt={`${game.title} cover`} />
-                        ) : (
-                            <div className='agm-cover agm-cover-empty'>{game.title}</div>
-                        )}
-
-                        <div className='agm-info'>
-                            <h5>{game.title}</h5>
-                            <p className='agm-jp'>{game.japaneseTitle}</p>
-
-                            <div className='agm-row'><People /><strong>Developer:</strong> {game.developer}</div>
-                            <div className='agm-row'><Calendar /><strong>Release Year:</strong> {game.releaseYear}</div>
-                            <div className='agm-row'>
-                                <Display /><strong>Platforms:</strong>
-                                {game.platform.map((p) => <span key={p} className='agm-tag'>{p}</span>)}
-                            </div>
-
-                            {game.routes.length > 0 && (
-                                <>
-                                    <div className='agm-routes-label'>Detected Character Routes ({game.routes.length}):</div>
-                                    <div className='agm-routes'>
-                                        {game.routes.map((r, i) => <span key={i} className='agm-chip'>{r}</span>)}
-                                    </div>
-                                </>
-                            )}
-                        </div>
+                <Modal.Body>
+                    <div className='agm-search'>
+                        <Search />
+                        <input value={query} onChange={handleQueryChange} disabled={saving} aria-label='Game title' placeholder='Type a game title' />
+                        {searchState === 'loading' && <Spinner animation='border' size='sm' />}
                     </div>
-                )}
 
-                <div className='agm-field'>
-                    <span className='agm-label'>Your Play Status:</span>
-                    {STATUSES.map((s) => (
-                        <button key={s} type='button' aria-pressed={status === s}
-                            className={`agm-status ${status === s ? 'active' : ''}`}
-                            onClick={() => setStatus(s)}>
-                            {s}
-                        </button>
-                    ))}
-                </div>
+                    {searchState === 'empty' && <p className='small'>No game found. Try another title.</p>}
+                    {searchState === 'error' && <p className='small text-danger'>Search failed. Change the title to try again.</p>}
 
-                <div className='agm-field'>
-                    <span className='agm-label'>Initial Rating:</span>
-                    <div className='agm-stars'>
-                        {[1, 2, 3, 4, 5].map((n) => (
-                            <button key={n} type='button' aria-label={`Rate ${n} of 5`}
-                                className={n <= rating ? 'filled' : ''}
-                                onClick={() => setRating(n === rating ? 0 : n)}>
-                                {n <= rating ? <StarFill size={20} /> : <Star size={20} />}
+                    {game && (
+                        <div className='agm-card'>
+                            {game.coverUrl ? (
+                                <img className='agm-cover' src={game.coverUrl} alt={`${game.title} cover`} />
+                            ) : (
+                                <div className='agm-cover agm-cover-empty'>{game.title}</div>
+                            )}
+
+                            <div className='agm-info'>
+                                <h5>{game.title}</h5>
+                                <p className='agm-jp'>{game.japaneseTitle}</p>
+
+                                <div className='agm-row'><People /><strong>Developer:</strong> {game.developer}</div>
+                                <div className='agm-row'><Calendar /><strong>Release Year:</strong> {game.releaseYear}</div>
+                                <div className='agm-row'>
+                                    <Display /><strong>Platforms:</strong>
+                                    {game.platform.map((p) => <span key={p} className='agm-tag'>{p}</span>)}
+                                </div>
+
+                                {game.routes.length > 0 && (
+                                    <>
+                                        <div className='agm-routes-label'>Detected Character Routes ({game.routes.length}):</div>
+                                        <div className='agm-routes'>
+                                            {game.routes.map((r, i) => <span key={i} className='agm-chip'>{r}</span>)}
+                                        </div>
+                                    </>
+                                )}
+                            </div>
+                        </div>
+                    )}
+
+                    <div className='agm-field'>
+                        <span className='agm-label'>Your Play Status:</span>
+                        {STATUSES.map((s) => (
+                            <button key={s} type='button' aria-pressed={status === s}
+                                className={`agm-status ${status === s ? 'active' : ''}`}
+                                onClick={() => setStatus(s)}>
+                                {s}
                             </button>
                         ))}
                     </div>
-                </div>
-            </Modal.Body>
 
-            <Modal.Footer>
-                <Button variant='light' className='agm-cancel' onClick={closeModal}>Cancel</Button>
-                <Button className='agm-save' onClick={handleSubmitGame} disabled={!game}>
-                    <Stars /> Save to Library
-                </Button>
-            </Modal.Footer>
-        </Modal>
+                    <div className='agm-field'>
+                        <span className='agm-label'>Initial Rating:</span>
+                        <div className='agm-stars'>
+                            {[1, 2, 3, 4, 5].map((n) => (
+                                <button key={n} type='button' aria-label={`Rate ${n} of 5`}
+                                    className={n <= rating ? 'filled' : ''}
+                                    onClick={() => setRating(n === rating ? 0 : n)}>
+                                    {n <= rating ? <StarFill size={20} /> : <Star size={20} />}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                </Modal.Body>
+
+                <Modal.Footer>
+                    <Button variant='light' className='agm-cancel' onClick={handleClose} disabled={saving}>Cancel</Button>
+                    <Button className='agm-save' onClick={handleSubmitGame} disabled={!game || saving}>
+                        {saving ? <Spinner animation='border' size='sm' /> : <Stars />} {saving ? 'Saving...' : 'Save to Library'}
+                    </Button>
+                </Modal.Footer>
+            </Modal>
+
+            <Notification message={message} closeToast={handleCloseToast} showToast={showToast} />
+        </Container>
     );
 }
