@@ -1,4 +1,5 @@
 import { Card, Badge, Button } from "react-bootstrap";
+import { useNavigate } from "react-router-dom";
 import "../../css/GameCollection.css";
 
 const STATUS_STYLES = {
@@ -10,14 +11,11 @@ const STATUS_STYLES = {
 // userId and setLoading are also passed in by the page.
 // Add them to the props here once a feature needs them.
 export default function GameCard({ game, imageUrl }) {
+    const navigate = useNavigate();
     const { title: name, developer, status } = game;
     const rating = Math.min(5, Math.max(0, Number(game.rating) || 0));
     const filledStars = Math.round(rating);
     const statusStyle = STATUS_STYLES[status] ?? STATUS_STYLES.Backlog;
-
-    const handleOpen = () => {
-        // TODO: open the memory & review page for this game
-    };
 
     return (
         <Card className="game-card h-100 shadow-sm rounded-4 overflow-hidden">
@@ -74,7 +72,7 @@ export default function GameCard({ game, imageUrl }) {
                     </span>
                 </div>
 
-                <Button variant="" className="game-card-btn w-100 fw-semibold" onClick={handleOpen}>
+                <Button onClick={() => navigate(`/collection/${game.id}/${game.name}`)} variant="" className="game-card-btn w-100 fw-semibold">
                     Open Memory &amp; Review
                 </Button>
             </Card.Body>

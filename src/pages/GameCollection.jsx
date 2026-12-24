@@ -1,13 +1,14 @@
 import { Container, Button, Row, Col, Stack, Spinner } from 'react-bootstrap';
 import { PlusLg } from 'react-bootstrap-icons';
 import { useState, useEffect } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@clerk/react';
 import axios from 'axios';
 import { BASE_URL_DEV, VNDB_URL } from '../App';
 
 import AddGame from '../components/collection/AddGame';
 import GameCard from '../components/collection/GameCard';
+import Notification from '../components/Notification';
 
 import '../App.css';
 import '../css/GameCollection.css';
@@ -40,6 +41,10 @@ export default function GameCollection() {
     const [showModal, setShowModal] = useState(false);
     const [filter, setFilter] = useState('All');
     const [loading, setLoading] = useState(true);
+
+    const location = useLocation();
+    const [message] = useState(location.state?.message ?? '');
+    const [showToast, setShowToast] = useState(Boolean(message));
 
     // Get game data from your backend
     useEffect(() => {
@@ -131,6 +136,13 @@ export default function GameCollection() {
                     setFilter('All');   // so the new card isn't hidden by a filter
                     setLoading(true);   // fetches the games again
                 }}
+            />
+
+            <Notification
+                showToast={showToast}
+                closeToast={() => setShowToast(false)}
+                message={message}
+                title="Remove Game from Collection"
             />
         </Container>
     );

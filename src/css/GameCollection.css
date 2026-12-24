@@ -251,6 +251,62 @@
   color: #7d666c;
 }
 
+/* Playtime stepper */
+.agm-stepper {
+  display: flex;
+  align-items: center;
+  width: 200px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid #e6d3d8;
+  border-radius: 999px;
+}
+
+.agm-stepper:focus-within {
+  border-color: #b4486a;
+}
+
+.agm-stepper button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fbe9ed;
+  color: #b4486a;
+  font-size: 1rem;
+}
+
+.agm-stepper button:hover {
+  background: #fadce2;
+}
+
+.agm-stepper-value {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.95rem;
+  color: #8f7a80;
+}
+
+.agm-stepper-value input {
+  box-sizing: content-box;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  text-align: right;
+  color: #3d2b30;
+}
+
+.agm-stepper-value input::placeholder {
+  color: #3d2b30;
+}
+
 .agm-content .modal-footer {
   justify-content: space-between;
   border: 0;
@@ -370,3 +426,280 @@
   color: #b94b72;
 }
 */
+
+/* ===== Game header ===== */
+.game-header {
+  background-color: rgba(255, 248, 249, 0.85);
+  color: #3d1f2b;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  /* all text except the title */
+  font-weight: 600;
+  zoom: 0.85;
+  /* overall size: raise or lower to taste */
+}
+
+.game-cover {
+  width: 92px;
+  height: 136px;
+  object-fit: cover;
+}
+
+.game-info {
+  min-width: 0;
+  /* lets long text and pills wrap on small screens */
+}
+
+.game-header .gh-title {
+  margin: 0;
+  padding: 0;
+  line-height: 1.15;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #3d0c1f;
+}
+
+.game-header .gh-subtitle {
+  margin-top: 0;
+  padding: 0;
+  line-height: 1.4;
+  font-size: 0.95rem;
+}
+
+.game-label {
+  font-size: 0.8rem;
+}
+
+.game-header .game-pill {
+  background-color: #fadce2;
+  color: #3d1f2b;
+  font-size: 0.8rem;
+  padding: 0.45rem 0.75rem;
+}
+
+/* Stars */
+.game-stars {
+  color: #b4486a;
+  font-size: 1rem;
+}
+
+.game-star-empty {
+  color: #8f7a80;
+}
+
+.game-header .game-menu-btn {
+  width: 38px;
+  height: 38px;
+  background-color: transparent;
+  border: 1px solid #e3c3ca;
+  border-radius: 0.5rem;
+}
+
+.game-header .game-menu-btn:hover {
+  background-color: #fadce2;
+}
+
+.game-dot {
+  width: 4px;
+  height: 4px;
+  background-color: #1f1216;
+}
+
+/* Game Collection Detail Tabs */
+.btn-game-tab {
+  --bs-btn-color: #212529;
+  --bs-btn-bg: #fff8fa;
+  --bs-btn-border-color: #e3b8c6;
+  --bs-btn-hover-color: #212529;
+  --bs-btn-hover-bg: #fbe4ec;
+  --bs-btn-hover-border-color: #c04b73;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #c04b73;
+  --bs-btn-active-border-color: #c04b73;
+  --bs-btn-focus-shadow-rgb: 192, 75, 115;
+
+  /* locked
+    --bs-btn-disabled-color: #9a8c92;
+    --bs-btn-disabled-bg: #f4edf0;
+    --bs-btn-disabled-border-color: #cdbfc5; */
+}
+
+/* locked
+.btn-game-tab:disabled { border-style: dashed; } */
+
+.btn-game-tab {
+  --bs-btn-font-size: 0.85rem;
+  --bs-btn-padding-y: 0.35rem;
+  font-weight: 500;
+}
+
+.btn-game-tab.active {
+  box-shadow: 0 3px 10px rgba(192, 75, 115, 0.3);
+}
+
+/* ===== Route checklist ===== */
+.checklist-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* same background as the game header */
+.card.checklist-card {
+  --bs-card-bg: rgba(255, 248, 249, 0.85);
+}
+
+.checklist-name {
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.checklist-cv {
+  font-size: 0.75rem;
+}
+
+.checklist-accent {
+  color: #b4486a;
+}
+
+.checklist-progress {
+  --bs-progress-height: 8px;
+  --bs-progress-bg: #f3dbe1;
+  --bs-progress-bar-bg: #a9cdb8;
+  --bs-progress-border-radius: 50rem;
+}
+
+.checklist-list {
+  --bs-list-group-bg: #fff8fa;
+  --bs-list-group-border-color: #f1dde1;
+  --bs-list-group-border-radius: 0.75rem;
+}
+
+.checklist-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  object-fit: cover;
+  background: #f3dfe3;
+}
+
+.badge.checklist-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* replaced by the chevron icon */
+.checklist-status.dropdown-toggle::after {
+  display: none;
+}
+
+.badge.game-badge-locked {
+  background-color: #eee8f6;
+  color: #665680;
+}
+
+.checklist-menu {
+  --bs-dropdown-min-width: 11.25rem;
+  --bs-dropdown-padding-y: 0.8rem;
+  --bs-dropdown-bg: #fff9fa;
+  --bs-dropdown-border-color: #e8d9dd;
+  --bs-dropdown-border-radius: 0.75rem;
+  --bs-dropdown-item-padding-x: 1.25rem;
+  --bs-dropdown-item-padding-y: 0.45rem;
+  --bs-dropdown-link-hover-bg: transparent;
+  --bs-dropdown-link-active-bg: transparent;
+  box-shadow: 0 6px 16px rgba(110, 45, 65, 0.12);
+}
+
+.checklist-menu .badge.checklist-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.checklist-menu .badge.game-badge-completed {
+  background-color: #e4f3ea;
+  color: #2f6b4c;
+}
+
+.checklist-menu .badge.game-badge-backlog {
+  background-color: #fce6ee;
+  color: #a33f68;
+}
+
+.checklist-menu .badge.game-badge-locked {
+  background-color: #f1ecef;
+  color: #705c6a;
+}
+
+.checklist-menu .dropdown-item:hover .badge {
+  filter: brightness(0.96);
+}
+
+/* keyboard focus ring on the pill */
+.checklist-menu .dropdown-item:focus-visible {
+  outline: none;
+}
+
+.checklist-menu .dropdown-item:focus-visible .badge {
+  box-shadow: 0 0 0 2px currentColor;
+}
+
+/* ===== Game header menu (paste below the checklist styles) ===== */
+.game-header .game-menu-btn.show {
+  background-color: #fadce2;
+}
+
+.game-menu-btn.dropdown-toggle::after {
+  display: none;
+}
+
+/* builds on .checklist-menu */
+.checklist-menu.game-menu {
+  --bs-dropdown-min-width: 13rem;
+  --bs-dropdown-padding-y: 0.4rem;
+  --bs-dropdown-item-padding-x: 0.9rem;
+  --bs-dropdown-font-size: 0.85rem;
+  --bs-dropdown-divider-bg: #f1dde1;
+  --bs-dropdown-divider-margin-y: 0.3rem;
+  --bs-dropdown-link-color: #3d1f2b;
+  --bs-dropdown-link-hover-color: #3d1f2b;
+  --bs-dropdown-link-hover-bg: #fbe4ec;
+  --bs-dropdown-link-active-color: #3d1f2b;
+  --bs-dropdown-link-active-bg: #f7ccd8;
+}
+
+.game-menu .game-menu-delete {
+  --bs-dropdown-link-color: #b4486a;
+  --bs-dropdown-link-hover-color: #b4486a;
+  --bs-dropdown-link-active-color: #b4486a;
+}
+
+.checklist-menu.game-menu {
+  --bs-dropdown-min-width: 18rem;
+}
+
+.game-menu .game-menu-expanded {
+  background-color: var(--bs-dropdown-link-hover-bg);
+}
+
+/* compact version of the Add Game stepper */
+.game-menu .agm-stepper {
+  width: 9rem;
+  padding: 3px 4px 3px 10px;
+}
+
+.game-menu .agm-stepper button {
+  width: 18px;
+  height: 14px;
+  border-radius: 4px;
+}

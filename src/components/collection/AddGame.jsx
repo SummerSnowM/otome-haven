@@ -1,5 +1,5 @@
 import { Container, Modal, Button, Spinner } from 'react-bootstrap';
-import { Search, People, Calendar, Display, Star, StarFill, Stars } from 'react-bootstrap-icons';
+import { Search, People, Calendar, Display, Star, StarFill, Stars, DashLg, PlusLg } from 'react-bootstrap-icons';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@clerk/react';
 import Notification from '../Notification.jsx';
@@ -116,6 +116,7 @@ export default function AddGame({ showModal, closeModal, onGameAdded }) {
     const [searchState, setSearchState] = useState('idle'); // idle | loading | empty | error
     const [status, setStatus] = useState('Playing');
     const [rating, setRating] = useState(0);
+    const [playtime, setPlaytime] = useState('');
     const [saving, setSaving] = useState(false);
 
     const [showToast, setShowToast] = useState(false);
@@ -156,12 +157,23 @@ export default function AddGame({ showModal, closeModal, onGameAdded }) {
         setQuery(value);
     };
 
+    // Digits only, so playtime is always a whole number
+    const handlePlaytimeChange = (e) => {
+        const value = e.target.value;
+        if (/^\d*$/.test(value)) setPlaytime(value);
+    };
+
+    const stepPlaytime = (amount) => {
+        setPlaytime((prev) => String(Math.min(99999, Math.max(0, Number(prev) + amount))));
+    };
+
     const resetForm = () => {
         setQuery('');
         setGame(null);
         setSearchState('idle');
         setStatus('Playing');
         setRating(0);
+        setPlaytime('');
     };
 
     // Don't let the modal close while a save is running
@@ -187,6 +199,7 @@ export default function AddGame({ showModal, closeModal, onGameAdded }) {
                 user_id: userId,
                 rating,
                 status,
+                playtime: Number(playtime), // empty becomes 0
             }
             const gameRequest = await axios.post(`${BASE_URL_DEV}/games`, gameData);
             gameSaved = true;
@@ -202,6 +215,9 @@ export default function AddGame({ showModal, closeModal, onGameAdded }) {
                 })),
                 game_id: gameRequest.data.data,
                 rating: 0,
+                romance_rating: 0,
+                plot_rating: 0,
+                status: "Locked",
             }
             await axios.post(`${BASE_URL_DEV}/characters`, characterData);
             setMessage("Game and Characters added to collection successfully.");
@@ -301,6 +317,32 @@ export default function AddGame({ showModal, closeModal, onGameAdded }) {
                                     {n <= rating ? <StarFill size={20} /> : <Star size={20} />}
                                 </button>
                             ))}
+                        </div>
+                    </div>
+
+                    <div className='agm-field'>
+                        <label className='agm-label mb-0' htmlFor='agm-playtime'>Playtime Hours:</label>
+                        <div className='agm-stepper'>
+                            <button type='button' aria-label='Decrease playtime' disabled={saving} onClick={() => stepPlaytime(-1)}>
+                                <DashLg />
+                            </button>
+                            <span className='agm-stepper-value'>
+                                <input
+                                    id='agm-playtime'
+                                    type='text'
+                                    inputMode='numeric'
+                                    maxLength={5}
+                                    placeholder='0'
+                                    value={playtime}
+                                    disabled={saving}
+                                    onChange={handlePlaytimeChange}
+                                    style={{ width: `${playtime.length || 1}ch` }}
+                                />
+                                hrs
+                            </span>
+                            <button type='button' aria-label='Increase playtime' disabled={saving} onClick={() => stepPlaytime(1)}>
+                                <PlusLg />
+                            </button>
                         </div>
                     </div>
                 </Modal.Body>

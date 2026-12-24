@@ -7,8 +7,6 @@ import store from './store'
 import { AuthProvider } from './components/AuthProvider';
 import { AuthContext } from './contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
-// import { getAuth } from 'firebase/auth'
-// import { fetchUser } from './features/usersSlice';
 
 import AuthPage from './pages/AuthPage';
 import Releases from './pages/Releases';
@@ -23,6 +21,7 @@ import GameTrack from './pages/GameTrack';
 import CharacterTrack from './pages/CharacterTrack';
 import GameCollection from './pages/GameCollection';
 import ErrorPage from './pages/ErrorPage';
+import GameSummary from './pages/GameSummary';
 
 export const BASE_URL = `https://otome-haven-api.vercel.app`;
 export const VNDB_URL = `https://api.vndb.org/kana`;
@@ -117,6 +116,7 @@ export default function App() {
                                 <Route path='releases' element={<Releases />} />
                                 <Route path='news' element={<Navigate to='/releases' replace />} />
                                 <Route path='collection' element={<GameCollection />} />
+                                <Route path='collection/:gameId/:gameTitle' element={<GameSummary />} />
                             </Route>
                             <Route path='*' element={<ErrorPage />} />
                         </Routes>
