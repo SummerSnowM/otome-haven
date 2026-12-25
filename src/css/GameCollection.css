@@ -703,3 +703,15 @@
   height: 14px;
   border-radius: 4px;
 }
+
+/* Character Edit Mode*/
+.game-header .form-check-input:focus,
+.game-header .form-control:focus {
+  border-color: #b4486a;
+  box-shadow: 0 0 0 0.25rem rgba(180, 72, 106, 0.25);
+}
+
+.game-header .form-check-input:checked {
+  background-color: #b4486a;
+  border-color: #b4486a;
+}

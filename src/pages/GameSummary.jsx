@@ -8,7 +8,29 @@ import axios from "axios";
 import GameHeader from "../components/collection/GameHeader";
 import GameDescription from "../components/collection/GameDescription";
 import ChecklistCard from "../components/collection/ChecklistCard";
+import CharacterDescription from "../components/collection/CharacterDescription";
 import '../css/GameCollection.css';
+
+// turns whatever the API gives into an array
+const toList = (value) => {
+    if (Array.isArray(value)) return value;
+    if (typeof value !== "string") return [];
+
+    try {
+        const parsed = JSON.parse(value);   // handles '["Kind","Calm"]'
+        if (Array.isArray(parsed)) return parsed;
+    } catch {
+        // not JSON, so treat it as comma-separated
+    }
+
+    return value.split(",").map((item) => item.trim()).filter(Boolean);
+};
+
+// makes sure personality.map always works
+const normalizeCharacter = (character) => ({
+    ...character,
+    personality: toList(character.personality),
+});
 
 export default function GameSummary() {
     const [cover, setCover] = useState("");
@@ -18,6 +40,9 @@ export default function GameSummary() {
     const [characters, setCharacters] = useState([]);
     const [loading, setLoading] = useState(true);
     const [activeTab, setActiveTab] = useState("overall");
+
+    // the character whose tab is open (undefined on "overall")
+    const selectedCharacter = characters.find((c) => c.id === activeTab);
 
     useEffect(() => {
         let ignore = false;
@@ -35,7 +60,9 @@ export default function GameSummary() {
 
         // Get All Characters for The Game
         const characterRequest = axios.get(`${BASE_URL_DEV}/characters/${gameId}`)
-            .then((response) => { if (!ignore) setCharacters(response.data.data ?? []); })
+            .then((response) => {
+                if (!ignore) setCharacters((response.data.data ?? []).map(normalizeCharacter));
+            })
             .catch((error) => console.error(error));
 
         // Stop loading only after both requests finish
@@ -68,6 +95,13 @@ export default function GameSummary() {
         //     console.error(error);
         //     applyStatus(characterId, previous);   // undo if saving fails
         // }
+    };
+
+    // runs when Edit Mode is switched off
+    const saveCharacter = (updated) => {
+        const character = normalizeCharacter(updated);
+        setCharacters((prev) => prev.map((c) => (c.id === character.id ? character : c)));
+        // TODO: send the changes to your API
     };
 
     return (
@@ -146,7 +180,7 @@ export default function GameSummary() {
                             {activeTab === "overall" ? (
                                 <GameDescription game={game} />
                             ) : (
-                                <h1>Not Implemented Yet</h1>
+                                <CharacterDescription character={selectedCharacter} onSave={saveCharacter} />
                             )}
                         </Col>
 
