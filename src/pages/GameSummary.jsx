@@ -110,7 +110,7 @@ export default function GameSummary() {
                 <>
                     <GameHeader game={game} />
 
-                    {/* Outer row never wraps, so Back to Library stays top right */}
+                    {/* Outer row never wraps, so Back to Collection stays top right */}
                     <Stack direction="horizontal" gap={3} className="align-items-start my-3">
                         {/* Only the tabs wrap */}
                         <Stack direction="horizontal" gap={2} className="flex-wrap">

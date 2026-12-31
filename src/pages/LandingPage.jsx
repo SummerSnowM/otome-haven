@@ -1,4 +1,5 @@
 import { Container, Row, Col, Image, Card, Button } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import landing from '../assets/landing.jpg'
 import '../css/LandingPage.css'
 
@@ -84,8 +85,8 @@ export default function LandingPage() {
                             A cozy haven for your otome memories, and yours to explore.
                         </p>
                         <div className='d-flex flex-wrap gap-4'>
-                            <Button variant="otome">Start Tracking</Button>
-                            <Button variant="otome">Explore Releases</Button>
+                            <Button as={Link} to='/releases' variant="otome">Explore Releases</Button>
+                            <Button as={Link} to='/collection' variant="otome">View Collection</Button>
                         </div>
                     </Col>
                 </Row>
