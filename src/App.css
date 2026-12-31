@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap');
+
 .custom-tabs .nav-link {
     background-color: #E6B2BA !important;
     color: white !important;
@@ -15,4 +17,198 @@
 
 .custom-tabs .nav-tabs {
     border-bottom: none !important;
+}
+
+body {
+    background-image: url('./assets/otome-haven.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    min-height: 100vh;
+}
+
+/* Each page's title and description */
+.title {
+    color: #3A232B;
+    font-family: "'Playfair Display', Georgia, serif";
+    font-weight: bold;
+    font-size: 2.5rem;
+}
+
+.description {
+    font-family: "'Poppins', sans-serif";
+    font-size: 1.2rem;
+    color: #4F353E;
+}
+
+/* Releases Content */
+.game-card {
+    background-color: #FFF7F3;
+}
+
+.game-cover-frame {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #FCE8EE;
+}
+
+.game-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.game-cover-placeholder {
+    padding: 1rem;
+    color: #6c757d;
+    text-align: center;
+}
+
+/* always reserve 2 lines, so dates and buttons line up */
+.game-title {
+    min-height: 2.4em;
+    line-height: 1.2;
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.btn.game-button {
+    --bs-btn-bg: #E6B2BA;
+    --bs-btn-hover-bg: #d99aa4;
+    --bs-btn-active-bg: #d99aa4;
+    --bs-btn-color: white;
+    --bs-btn-hover-color: white;
+    --bs-btn-active-color: white;
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-border-color: transparent;
+}
+
+/* Navbar */
+.navbar {
+    background-color: rgba(252, 238, 240, 0.8) !important;
+    border-bottom: 1px solid #FFFFFF !important;
+}
+
+.navbar-title {
+    font-family: "'Playfair Display', Georgia, serif";
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333333 !important;
+}
+
+.navbar-tabs {
+    font-family: "'Poppins', sans-serif";
+    color: #333333 !important;
+}
+
+.navbar-tabs:hover {
+    color: #E07A9B !important;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 0.5rem;
+}
+
+/* Notification Toast Styling */
+
+/* ---------- Sakura toast ---------- */
+.sakura-toast.toast {
+    --bs-toast-max-width: 400px;
+    --bs-toast-bg: rgba(255, 248, 249, 0.86);
+    --bs-toast-border-color: #e4a8bd;
+    --bs-toast-border-radius: 12px;
+    width: 400px;
+    max-width: 100%;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(168, 70, 108, 0.18);
+}
+
+.sakura-body.toast-body {
+    padding: 17px 36px 20px 17px;
+}
+
+.sakura-icon {
+    width: 50px;
+    height: 50px;
+    background: #fde6ee;
+    color: #ad4870;
+}
+
+.sakura-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.sakura-title {
+    font-family: 'Times New Roman', Tinos, serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #3f2133;
+}
+
+.sakura-message {
+    font-family: 'Noto Sans', system-ui, sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: #6b5063;
+}
+
+.sakura-close.btn-close {
+    top: 17px;
+    right: 17px;
+    width: 0.6rem;
+    height: 0.6rem;
+    padding: 0.25rem;
+    opacity: 1;
+    background-size: 0.65rem;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='%23ad4870' stroke-width='2.4' stroke-linecap='round'%3e%3cpath d='M2 2l12 12M14 2L2 14'/%3e%3c/svg%3e");
+}
+
+.sakura-sparkle {
+    top: 10px;
+    right: 50px;
+    width: 12px;
+    height: 12px;
+    background: #e9a3ba;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.sakura-progress.progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    border-radius: 0;
+    background: transparent;
+}
+
+.sakura-progress .progress-bar {
+    background: linear-gradient(90deg, #b4476f, #e796b0 55%, #f9d3de);
+    transform-origin: left;
+    animation: sakura-countdown var(--sakura-delay) linear forwards;
+}
+
+@keyframes sakura-countdown {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sakura-progress .progress-bar {
+        animation: none;
+    }
 }

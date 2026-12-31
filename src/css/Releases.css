@@ -1,0 +1,167 @@
+.releases-title {
+    color: #3A232B;
+    font-family: "'Playfair Display', Georgia, serif";
+    font-weight: bold;
+    font-size: 2.5rem;
+}
+
+.releases-description {
+    font-family: "'Poppins', sans-serif";
+    font-size: 1.2rem;
+    color: #4F353E;
+}
+
+.release-modal-description {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 1.2rem;
+    color: #4F353E;
+}
+
+.modal-background .modal-content {
+    background-image: url('../assets/otome-modal.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* .card is included so these rules win over Bootstrap's defaults */
+.card.latest-game {
+    overflow: hidden;
+    background-color: rgba(255, 247, 247, 0.92);
+    border: 1px solid #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(150, 60, 85, 0.14);
+    color: #3d1f2b;
+}
+
+/* Cover */
+.latest-game__cover {
+    position: relative;
+    height: 232px;
+    overflow: hidden;
+    background-color: #f6e4e7;
+}
+
+.latest-game__backdrop,
+.latest-game__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.latest-game__backdrop {
+    object-fit: cover;
+    filter: blur(10px);
+    opacity: 0.6;
+    transform: scale(1.1);
+    /* hides the soft edges of the blur */
+}
+
+.latest-game__image {
+    object-fit: contain;
+    /* shows the whole cover, no cropping */
+}
+
+.latest-game__image--landscape {
+    padding: 18px 14px;
+    /* leaves the blurred background visible around it */
+}
+
+.latest-game__placeholder {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: #8a6370;
+}
+
+.latest-game__favorite {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    color: #a63d5a;
+    background-color: rgba(255, 245, 247, 0.92);
+    border: 1px solid #e7b9c4;
+    border-radius: 50%;
+}
+
+/* Body */
+.card-body.latest-game__body {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+}
+
+.latest-game__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.8rem;
+}
+
+.latest-game__date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    background-color: #f6dbe0;
+    border-radius: 6px;
+}
+
+.latest-game__platform {
+    margin-left: auto;
+    padding: 2px 10px;
+    background-color: #fbeaed;
+    border: 1px solid #eccbd2;
+    border-radius: 999px;
+}
+
+.card-title.latest-game__title {
+    margin: 10px 0 14px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.latest-game__toggle {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    /* lines buttons up across a row */
+    padding: 5px 16px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #a63d5a;
+    background: transparent;
+    border: 1px solid #d995a6;
+    border-radius: 999px;
+}
+
+.latest-game__toggle:hover {
+    background-color: #f9e1e6;
+}
+
+.latest-game__favorite:focus-visible,
+.latest-game__toggle:focus-visible {
+    outline: 2px solid #a63d5a;
+    outline-offset: 2px;
+}
+
+.latest-game__caret {
+    border-top: 5px solid currentColor;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+}
+
+.latest-game__toggle[aria-expanded="true"] .latest-game__caret {
+    transform: rotate(180deg);
+}

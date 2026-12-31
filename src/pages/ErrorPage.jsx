@@ -6,7 +6,7 @@ export default function ErrorPage() {
             <Container
                 fluid
                 className="d-flex justify-content-center align-items-center"
-                style={{ minHeight: '100vh', backgroundColor: '#FFF7F3' }}
+                style={{ minHeight: '100vh' }}
             >
                 <Card className="text-center p-5" style={{ minWidth: '400px', minHeight: '300px' }}>
                     <Card.Title style={{ color: '#E6B2BA', fontSize: '5rem' }}>

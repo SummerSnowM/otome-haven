@@ -1,80 +1,68 @@
 import { Navbar, Container, Nav, OverlayTrigger, Tooltip } from 'react-bootstrap';
-import { Routes, Route, BrowserRouter, Link, Outlet } from 'react-router-dom';
-import { useContext, useEffect } from 'react';
-import { Provider, useDispatch, useSelector } from 'react-redux';
-import store from './store'
+import { Routes, Route, BrowserRouter, Link, Outlet, Navigate } from 'react-router-dom';
+import { useContext } from 'react';
+import { useClerk } from '@clerk/react';
 import { AuthProvider } from './components/AuthProvider';
-import { AuthContext } from './components/AuthProvider';
+import { AuthContext } from './contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { getAuth } from 'firebase/auth'
-import { fetchUser } from './features/usersSlice';
 
 import AuthPage from './pages/AuthPage';
-import News from './pages/News';
-import Library from './pages/Library';
-import Memories from './pages/Memories';
-import Characters from './pages/Characters';
-import GameProfile from './pages/GameProfile';
-import CharacterProfile from './pages/CharacterProfile';
+import Releases from './pages/Releases';
 import LandingPage from './pages/LandingPage';
-import Tracker from './pages/Tracker';
-import GameTrack from './pages/GameTrack';
-import CharacterTrack from './pages/CharacterTrack';
+import GameCollection from './pages/GameCollection';
 import ErrorPage from './pages/ErrorPage';
+import GameSummary from './pages/GameSummary';
+
 
 export const BASE_URL = `https://otome-haven-api.vercel.app`;
+export const VNDB_URL = `https://api.vndb.org/kana`;
+export const BASE_URL_DEV = `http://localhost:5000`;
 
 function Layout() {
     const { currentUser } = useContext(AuthContext);
     const navigate = useNavigate();
-    const auth = getAuth();
-    const dispatch = useDispatch();
-    const users = useSelector((state) => state.users.users);
+    const { signOut } = useClerk();
 
-    useEffect(() => {
-        if (currentUser?.uid) {
-            dispatch(fetchUser({ userId: currentUser?.uid }));
-        }
-    }, [currentUser, dispatch]);
-
-    console.log(users);
+    const accountLabel =
+        currentUser?.username ||
+        currentUser?.fullName ||
+        currentUser?.primaryEmailAddress?.emailAddress ||
+        'Account';
 
     return (
         <>
-            <Navbar expand='md' style={{ backgroundColor: '#E6B2BA' }}>
+            <Navbar expand="md" className="navbar">
                 <Container>
-                    <Navbar.Brand as={Link} to='/'><strong>Otome Haven</strong></Navbar.Brand>
-
+                    <Navbar.Brand className="navbar-title" as={Link} to='/'><strong>Otome Haven 🌸</strong></Navbar.Brand>
                     <Navbar.Toggle aria-controls='main-navbar' />
-
-                    <Navbar.Collapse id='main-navbar'>
-                        <Nav className='me-auto'>
-                            <Nav.Link as={Link} to='/news'><strong>News</strong></Nav.Link>
-                            <Nav.Link as={Link} to='/memories'><strong>Memories</strong></Nav.Link>
-                            <Nav.Link as={Link} to='/games'><strong>Library</strong></Nav.Link>
-                            <Nav.Link as={Link} to='/tracker'><strong>Tracker</strong></Nav.Link>
-                            <OverlayTrigger
-                                placement="bottom"
-                                overlay={
-                                    currentUser && users ? (
-                                        <Tooltip id="logout-tooltip">Logout</Tooltip>
-                                    ) : (
-                                        <></>
-                                    )
-                                }
-                            >
-                                <Nav.Link
-                                    onClick={() => {
-                                        if (currentUser) {
-                                            auth.signOut().then(() => navigate('/login'));
-                                        } else {
-                                            navigate('/login');
-                                        }
-                                    }}
+                    <Navbar.Collapse className='justify-content-end' id='main-navbar'>
+                        <Nav>
+                            <Nav.Link className="navbar-tabs" as={Link} to='/releases'><strong>Releases</strong></Nav.Link>
+                            <Nav.Link className="navbar-tabs" as={Link} to='/collection'><strong>Collection</strong></Nav.Link>
+                            {currentUser ? (
+                                <OverlayTrigger
+                                    className="navbar-tabs"
+                                    placement="bottom"
+                                    overlay={<Tooltip id="logout-tooltip">Logout</Tooltip>}
                                 >
-                                    <strong>{currentUser ? (Array.isArray(users) ? `${users[0]?.username}` : users?.username) : 'Login'}</strong>
+                                    <Nav.Link
+                                        className="navbar-tabs"
+                                        onClick={async () => {
+                                            await signOut();
+                                            navigate('/login');
+                                        }}
+                                    >
+                                        <strong>{accountLabel}</strong>
+                                    </Nav.Link>
+                                </OverlayTrigger>
+                            ) : (
+                                <Nav.Link
+                                    className="navbar-tabs"
+                                    onClick={() => navigate('/login')}
+                                >
+                                    <strong>Login</strong>
                                 </Nav.Link>
-                            </OverlayTrigger>
+                            )}
                         </Nav>
                     </Navbar.Collapse>
                 </Container>
@@ -88,26 +76,19 @@ export default function App() {
     return (
         <>
             <AuthProvider>
-                <Provider store={store}>
-                    <BrowserRouter>
-                        <Routes>
-                            <Route path='/' element={<Layout />}>
-                                <Route index element={<LandingPage />} />
-                                <Route path='login' element={<AuthPage />} />
-                                <Route path='games' element={<Library />} />
-                                <Route path='memories' element={<Memories />} />
-                                <Route path='memories/:userId/:gameId/:id' element={<GameProfile />} />
-                                <Route path='memories/:userId/:gameId/:charId/:id' element={<CharacterProfile />} />
-                                <Route path='tracker' element={<Tracker />} />
-                                <Route path='tracker/:userId/:gameId/:id' element={<GameTrack />} />
-                                <Route path='tracker/:id' element={<CharacterTrack />} />
-                                <Route path='characters/:userId/:gameId/:imgId' element={<Characters />} />
-                                <Route path='news' element={<News />} />
-                            </Route>
-                            <Route path='*' element={<ErrorPage />} />
-                        </Routes>
-                    </BrowserRouter>
-                </Provider>
+                <BrowserRouter>
+                    <Routes>
+                        <Route path='/' element={<Layout />}>
+                            <Route index element={<LandingPage />} />
+                            <Route path='login' element={<AuthPage />} />
+                            <Route path='releases' element={<Releases />} />
+                            <Route path='news' element={<Navigate to='/releases' replace />} />
+                            <Route path='collection' element={<GameCollection />} />
+                            <Route path='collection/:gameId/:gameTitle' element={<GameSummary />} />
+                        </Route>
+                        <Route path='*' element={<ErrorPage />} />
+                    </Routes>
+                </BrowserRouter>
             </AuthProvider>
         </>
     )
