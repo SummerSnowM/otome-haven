@@ -1,5 +1,5 @@
 import axios from "axios";
-import { BASE_URL_DEV } from "../App";
+import { BASE_URL } from "../App";
 
 //Upload Cgs to Cloudinary Folders
 export async function UploadImages(file, gameId, charId) {
@@ -11,7 +11,7 @@ export async function UploadImages(file, gameId, charId) {
         const formData = new FormData();
         formData.append("file", file);
 
-        const response = await axios.post(`${BASE_URL_DEV}/cloudinary/${gameId}/${charId}`, formData);
+        const response = await axios.post(`${BASE_URL}/cloudinary/${gameId}/${charId}`, formData);
         if (response.status == 200) {
             return response.data;
         } else {
@@ -30,7 +30,7 @@ export async function FetchImages(gameId, charId) {
         return [];
     }
     try {
-        const response = await axios.get(`${BASE_URL_DEV}/cloudinary/${gameId}/${charId}`)
+        const response = await axios.get(`${BASE_URL}/cloudinary/${gameId}/${charId}`)
         if(response.status == 200) {
             return response.data.data;
         } else {
@@ -46,7 +46,7 @@ export async function FetchImages(gameId, charId) {
 export async function DeleteImages(publicId) {
     if (publicId == null) return null;
     try {
-        const response = await axios.delete(`${BASE_URL_DEV}/cloudinary/${encodeURIComponent(publicId)}`)
+        const response = await axios.delete(`${BASE_URL}/cloudinary/${encodeURIComponent(publicId)}`)
         if (response.status == 200) {
             return response.data;
         } else {
