@@ -63,11 +63,11 @@ const features = [
         text: 'Add new games and characters to list down your opinions and review them.',
         icon: BookIcon,
     },
-    {
-        title: '100% Route Tracker',
-        text: 'For completionists who strive to 100% each game, record each route as you explore.',
-        icon: TrackerIcon,
-    },
+    // {
+    //     title: '100% Route Tracker',
+    //     text: 'For completionists who strive to 100% each game, record each route as you explore.',
+    //     icon: TrackerIcon,
+    // },
 ];
 
 export default function LandingPage() {
