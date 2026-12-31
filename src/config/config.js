@@ -1,1 +1,0 @@
-export const VITE_CLERK_PUBLISHABLE_KEY = 'pk_test_cmVuZXdlZC13aGFsZS01NzMwLmNsZXJrLmFjY291bnRzLmRldiQ';
