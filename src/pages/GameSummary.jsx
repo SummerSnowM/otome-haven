@@ -2,7 +2,7 @@ import { Button, Col, Container, Row, Stack } from "react-bootstrap";
 import { ArrowLeft, Check2, LockFill, StarFill } from "react-bootstrap-icons";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { BASE_URL_DEV } from "../App";
+import { BASE_URL } from "../App";
 import { useAuth } from '@clerk/react';
 import axios from "axios";
 import GameHeader from "../components/collection/GameHeader";
@@ -54,12 +54,12 @@ export default function GameSummary() {
         setCharacters([]);
 
         // Get Specific Game Detail
-        const gameRequest = axios.get(`${BASE_URL_DEV}/games/single/${gameId}`)
+        const gameRequest = axios.get(`${BASE_URL}/games/single/${gameId}`)
             .then((response) => { if (!ignore) setGame(response.data); })
             .catch((error) => console.error(error));
 
         // Get All Characters for The Game
-        const characterRequest = axios.get(`${BASE_URL_DEV}/characters/${gameId}`)
+        const characterRequest = axios.get(`${BASE_URL}/characters/${gameId}`)
             .then((response) => {
                 if (!ignore) setCharacters((response.data.data ?? []).map(normalizeCharacter));
             })
@@ -87,14 +87,6 @@ export default function GameSummary() {
         if (status === previous) return;
 
         applyStatus(characterId, status);   // update the screen straight away
-
-        // TODO: update character status API (change the URL and body to match yours)
-        // try {
-        //     await axios.patch(`${BASE_URL_DEV}/characters/${characterId}/status`, { userId, status });
-        // } catch (error) {
-        //     console.error(error);
-        //     applyStatus(characterId, previous);   // undo if saving fails
-        // }
     };
 
     // runs when Edit Mode is switched off

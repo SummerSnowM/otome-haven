@@ -5,7 +5,7 @@ import { useAuth } from '@clerk/react';
 import Notification from '../Notification.jsx';
 import axios from 'axios';
 
-import { VNDB_URL, BASE_URL_DEV } from '../../App.jsx';
+import { VNDB_URL, BASE_URL } from '../../App.jsx';
 const STATUSES = ['Playing', 'Completed', 'Backlog'];
 const PLATFORMS = {
     win: 'Windows', mac: 'macOS', lin: 'Linux', web: 'Web', ios: 'iOS', and: 'Android',
@@ -201,7 +201,7 @@ export default function AddGame({ showModal, closeModal, onGameAdded }) {
                 status,
                 playtime: Number(playtime), // empty becomes 0
             }
-            const gameRequest = await axios.post(`${BASE_URL_DEV}/games`, gameData);
+            const gameRequest = await axios.post(`${BASE_URL}/games`, gameData);
             gameSaved = true;
 
             // 2) Save Characters to Backend
@@ -219,7 +219,7 @@ export default function AddGame({ showModal, closeModal, onGameAdded }) {
                 plot_rating: 0,
                 status: "Locked",
             }
-            await axios.post(`${BASE_URL_DEV}/characters`, characterData);
+            await axios.post(`${BASE_URL}/characters`, characterData);
             setMessage("Game and Characters added to collection successfully.");
         } catch (error) {
             console.error(error);

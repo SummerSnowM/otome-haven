@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../../css/GameCollection.css';
 import axios from 'axios';
-import { BASE_URL_DEV } from '../../App';
+import { BASE_URL } from '../../App';
 import Notification from '../Notification';
 
 // `value` is what gets sent to the backend, `badge` is the colour class from GameCollection.css
@@ -239,7 +239,7 @@ export default function GameHeader({ game }) {
         if (newStatus === currentStatus) return;
         setOperation("Update Play Status");
         try {
-            await axios.put(`${BASE_URL_DEV}/games/status/${id}`, { status: newStatus });
+            await axios.put(`${BASE_URL}/games/status/${id}`, { status: newStatus });
             remember({ status: newStatus });
             setMessage("Game's Play Status successfully updated.");
         } catch (error) {

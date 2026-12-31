@@ -1,7 +1,7 @@
 import { Badge, Card, Container, Dropdown, Image, ListGroup, ProgressBar, Stack } from 'react-bootstrap'
 import { Check2, ChevronDown, ClipboardCheck, LockFill, Stars } from 'react-bootstrap-icons'
 import { useEffect, useState } from 'react'
-import { BASE_URL_DEV } from '../../App'
+import { BASE_URL } from '../../App'
 import axios from 'axios'
 import { GetProfilePicture } from '../../services/vndbServices'
 import Notification from '../Notification'
@@ -30,7 +30,7 @@ export default function ChecklistCard({ characters = [], onStatusChange }) {
 
     const handleStatusChange = async (characterId, newStatus) => {
         try {
-            await axios.put(`${BASE_URL_DEV}/characters/status/${characterId}`, { status: newStatus })
+            await axios.put(`${BASE_URL}/characters/status/${characterId}`, { status: newStatus })
             setSaved((prev) => ({ ...prev, [characterId]: newStatus }))
             onStatusChange?.(characterId, newStatus)
             setMessage("Character's Progress Status successfully updated.")

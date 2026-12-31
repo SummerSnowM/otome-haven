@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@clerk/react';
 import axios from 'axios';
-import { BASE_URL_DEV, VNDB_URL } from '../App';
+import { BASE_URL, VNDB_URL } from '../App';
 
 import AddGame from '../components/collection/AddGame';
 import GameCard from '../components/collection/GameCard';
@@ -50,7 +50,7 @@ export default function GameCollection() {
     useEffect(() => {
         if (!userId || !loading) return;
 
-        axios.get(`${BASE_URL_DEV}/games/${userId}`)
+        axios.get(`${BASE_URL}/games/${userId}`)
             .then((response) => {
                 const data = response.data.data ?? [];
                 setGames(data.map((g) => ({ ...g, title: g.title ?? g.name ?? g.gameTitle })));

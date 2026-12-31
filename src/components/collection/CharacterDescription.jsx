@@ -3,7 +3,7 @@ import { Badge, Button, Card, Col, Container, Form, Image, Ratio, Row, Stack } f
 import { Check2, Image as ImageIcon, Star, StarFill, StarHalf, Trash3 } from "react-bootstrap-icons";
 import '../../css/GameCollection.css'
 import axios from "axios";
-import { BASE_URL_DEV } from "../../App";
+import { BASE_URL } from "../../App";
 import { UploadImages, FetchImages, DeleteImages } from "../../services/cloudinaryServices";
 
 import Notification from "../Notification";
@@ -109,7 +109,7 @@ function CharacterCard({ character, onSave }) {
         }
 
         try {
-            const response = await axios.put(`${BASE_URL_DEV}/characters/description/${draft.id}`, data);
+            const response = await axios.put(`${BASE_URL}/characters/description/${draft.id}`, data);
             if (response.status == 200) {
                 setMessage("Character Description updated successfully.")
             } else {
