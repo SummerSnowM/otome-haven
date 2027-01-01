@@ -12,6 +12,8 @@ import LandingPage from './pages/LandingPage';
 import GameCollection from './pages/GameCollection';
 import ErrorPage from './pages/ErrorPage';
 import GameSummary from './pages/GameSummary';
+import TrackerPage from './pages/TrackerPage';
+import TrackerSummary from './pages/TrackerSummary';
 
 
 export const BASE_URL = `https://otome-haven-api.vercel.app`;
@@ -39,6 +41,7 @@ function Layout() {
                         <Nav>
                             <Nav.Link className="navbar-tabs" as={Link} to='/releases'><strong>Releases</strong></Nav.Link>
                             <Nav.Link className="navbar-tabs" as={Link} to='/collection'><strong>Collection</strong></Nav.Link>
+                            <Nav.Link className="navbar-tabs" as={Link} to='/tracker'><strong>Tracker</strong></Nav.Link>
                             {currentUser ? (
                                 <OverlayTrigger
                                     className="navbar-tabs"
@@ -82,9 +85,10 @@ export default function App() {
                             <Route index element={<LandingPage />} />
                             <Route path='login' element={<AuthPage />} />
                             <Route path='releases' element={<Releases />} />
-                            <Route path='news' element={<Navigate to='/releases' replace />} />
                             <Route path='collection' element={<GameCollection />} />
                             <Route path='collection/:gameId/:gameTitle' element={<GameSummary />} />
+                            <Route path='tracker' element={<TrackerPage/>}/>
+                            <Route path='tracker/:gameId/:gameTitle' element={<TrackerSummary />} />
                         </Route>
                         <Route path='*' element={<ErrorPage />} />
                     </Routes>

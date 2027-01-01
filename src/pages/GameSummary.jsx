@@ -1,4 +1,4 @@
-import { Button, Col, Container, Row, Stack } from "react-bootstrap";
+import { Button, Col, Container, Row, Stack, Spinner } from "react-bootstrap";
 import { ArrowLeft, Check2, LockFill, StarFill } from "react-bootstrap-icons";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -100,7 +100,7 @@ export default function GameSummary() {
         <Container>
             {!loading ? (
                 <>
-                    <GameHeader game={game} />
+                    <GameHeader game={game} type="collection"/>
 
                     {/* Outer row never wraps, so Back to Collection stays top right */}
                     <Stack direction="horizontal" gap={3} className="align-items-start my-3">
@@ -182,7 +182,9 @@ export default function GameSummary() {
                     </Row>
                 </>
             ) : (
-                <p>Loading...</p>
+                <div className="text-center">
+                    <Spinner className='mt-3' style={{ color: '#E6B2BA' }} animation='border' />
+                </div>
             )}
 
         </Container>

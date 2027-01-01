@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../../css/GameCollection.css';
 import axios from 'axios';
-import { BASE_URL } from '../../App';
+import { BASE_URL, BASE_URL_DEV } from '../../App';
 import Notification from '../Notification';
 
 // `value` is what gets sent to the backend, `badge` is the colour class from GameCollection.css
@@ -216,14 +216,21 @@ const GameMenu = ({ status, playtime, onChangeStatus, onChangePlaytime, onDelete
     );
 };
 
-export default function GameHeader({ game }) {
+export default function GameHeader({ game, type }) {
     const [imageUrl, setImageUrl] = useState('');
     const { id, name, developer, genre, platform, rating, status, playtime } = game?.data?.[0] ?? {};
     const [updated, setUpdated] = useState({});
+    const [progress, setProgress] = useState({});
     const [operation, setOperation] = useState("");
     const [showToast, setShowToast] = useState(false);
     const [message, setMessage] = useState("");
     const navigate = useNavigate();
+
+    const isCollection = type === 'collection';
+    const isTracker = type === 'tracker';
+
+    // Endings and choices for the current game (0 until loaded)
+    const { endings = 0, choices = 0 } = progress.id === id ? progress : {};
 
     // Show newly saved values without reloading the page
     const saved = updated.id === id ? updated : {};
@@ -239,7 +246,7 @@ export default function GameHeader({ game }) {
         if (newStatus === currentStatus) return;
         setOperation("Update Play Status");
         try {
-            await axios.put(`${BASE_URL}/games/status/${id}`, { status: newStatus });
+            await axios.put(`${BASE_URL_DEV}/games/status/${id}`, { status: newStatus });
             remember({ status: newStatus });
             setMessage("Game's Play Status successfully updated.");
         } catch (error) {
@@ -289,6 +296,30 @@ export default function GameHeader({ game }) {
         return () => { ignore = true; };
     }, [name]);
 
+    // Endings discovered and choices logged, only needed on the tracker
+    useEffect(() => {
+        if (!isTracker || !id) return;
+        let ignore = false;
+
+        async function getProgress() {
+            try {
+                // TODO: add your endings API
+                // const endingsRes = await axios.get(`${BASE_URL_DEV}/YOUR_ENDINGS_ENDPOINT/${id}`);
+
+                // TODO: add your choices API
+                // const choicesRes = await axios.get(`${BASE_URL_DEV}/YOUR_CHOICES_ENDPOINT/${id}`);
+
+                // TODO: uncomment, and match these to what your APIs return
+                // if (!ignore) setProgress({ id, endings: endingsRes.data.data, choices: choicesRes.data.data });
+            } catch (error) {
+                console.error(error);
+            }
+        }
+        getProgress();
+
+        return () => { ignore = true; };
+    }, [isTracker, id]);
+
     const ratingValue = Number(rating) || 0;
 
     return (
@@ -316,28 +347,36 @@ export default function GameHeader({ game }) {
                             </div>
 
                             <div className="d-flex flex-wrap gap-3">
-                                <Pill>
-                                    <span className="d-inline-flex align-items-center gap-2">
-                                        Overall Rating:
-                                        <Stars value={ratingValue} />
-                                        {rating ?? '-'}
-                                    </span>
-                                </Pill>
+                                {(isCollection || isTracker) && (
+                                    <Pill>
+                                        {isCollection ? (
+                                            <span className="d-inline-flex align-items-center gap-2">
+                                                Overall Rating:
+                                                <Stars value={ratingValue} />
+                                                {rating ?? '-'}
+                                            </span>
+                                        ) : (
+                                            `${endings} Endings Discovered • ${choices} Choices Logged`
+                                        )}
+                                    </Pill>
+                                )}
 
                                 <Pill>Playtime: {currentPlaytime} hrs</Pill>
                             </div>
                         </Col>
 
                         {/* 3 dots menu */}
-                        <Col xs="auto">
-                            <GameMenu
-                                status={currentStatus}
-                                playtime={currentPlaytime}
-                                onChangeStatus={handleChangeStatus}
-                                onChangePlaytime={handleChangePlaytime}
-                                onDelete={handleDelete}
-                            />
-                        </Col>
+                        {isCollection && (
+                            <Col xs="auto">
+                                <GameMenu
+                                    status={currentStatus}
+                                    playtime={currentPlaytime}
+                                    onChangeStatus={handleChangeStatus}
+                                    onChangePlaytime={handleChangePlaytime}
+                                    onDelete={handleDelete}
+                                />
+                            </Col>
+                        )}
                     </Row>
                 </Card.Body>
             </Card>

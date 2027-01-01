@@ -1,0 +1,104 @@
+.tracker {
+    --pink: #b8476c;
+    --pink-dark: #9e3759;
+    --pink-border: #ecc6d0;
+    --text: #3A232B;
+    --muted: #7d626c;
+
+    min-height: 100vh;
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.tracker-title {
+    margin: 0 0 8px;
+    color: #3A232B;
+    font-family: "'Playfair Display', Georgia, serif";
+    font-weight: bold;
+    font-size: 2.5rem;
+}
+
+.tracker-description {
+    margin: 0 0 28px;
+    font-family: "'Poppins', sans-serif";
+    font-size: 1.2rem;
+    color: #4F353E;
+}
+
+.tracker-muted {
+    color: var(--muted);
+}
+
+/* Custom Bootstrap button variants */
+.btn-tracker,
+.btn-tracker-filter {
+    --bs-btn-font-weight: 600;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--pink-dark);
+    --bs-btn-hover-border-color: var(--pink-dark);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--pink);
+    --bs-btn-active-border-color: var(--pink);
+    --bs-btn-focus-shadow-rgb: 184, 71, 108;
+}
+
+.btn-tracker {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--pink);
+    --bs-btn-border-color: var(--pink);
+    --bs-btn-border-radius: 8px;
+}
+
+.btn-tracker-filter {
+    --bs-btn-color: var(--text);
+    --bs-btn-bg: rgba(255, 245, 247, 0.7);
+    --bs-btn-border-color: var(--pink-border);
+}
+
+/* .card is included so these rules win over Bootstrap's defaults */
+.card.tracker-card {
+    --bs-card-color: var(--text);
+    --bs-card-bg: rgba(255, 241, 244, 0.92);
+    --bs-card-border-color: #f0d3da;
+    --bs-card-border-radius: 16px;
+}
+
+.tracker-card__cover {
+    position: relative;
+    height: 211px;
+    overflow: hidden;
+    background: #f6e4e7;
+}
+
+.card-img.tracker-card__backdrop,
+.card-img.tracker-card__image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+}
+
+.card-img.tracker-card__backdrop {
+    object-fit: cover;
+    filter: blur(14px);
+    opacity: 0.6;
+    transform: scale(1.15);
+}
+
+.card-img.tracker-card__image {
+    object-fit: contain;
+}
+
+.tracker-status--completed {
+    color: #1d7a4b;
+    background: #d5f0e0;
+}
+
+.tracker-status--playing {
+    color: #8c5a12;
+    background: #fde4c2;
+}
+
+.tracker-status--backlog {
+    color: #5d5266;
+    background: #ebe3f0;
+}
