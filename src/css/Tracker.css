@@ -102,3 +102,134 @@
     color: #5d5266;
     background: #ebe3f0;
 }
+
+/* Character accordion */
+.route-accordion {
+    --bs-accordion-color: var(--text);
+    --bs-accordion-bg: #fffafb;
+    --bs-accordion-btn-color: var(--text);
+    --bs-accordion-btn-bg: #fae6ea;
+    --bs-accordion-active-color: var(--text);
+    --bs-accordion-active-bg: #f8dde3;
+    --bs-accordion-btn-active-icon: var(--bs-accordion-btn-icon);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(184, 71, 108, 0.25);
+    --bs-accordion-btn-padding-y: 0.6rem;
+    --bs-accordion-btn-padding-x: 0.75rem;
+}
+
+.route-accordion .accordion-item {
+    border: 1px solid var(--pink-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Badges */
+.badge.route-badge {
+    padding: 0.45em 0.8em;
+    border: 1px solid rgba(58, 35, 43, 0.1);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge.route-count {
+    color: var(--text);
+    background: #fff;
+    font-weight: 500;
+}
+
+.badge.route-badge--best {
+    color: var(--pink-dark);
+    background: #fde0ee;
+    border-color: #f0a9c9;
+}
+
+.badge.route-badge--good {
+    color: #8c5a12;
+    background: #fdf0c4;
+    border-color: #efd27a;
+}
+
+.badge.route-badge--bad {
+    color: #b3261e;
+    background: #fde0de;
+    border-color: #f0aca7;
+}
+
+/* Ending columns and choices */
+.card.route-ending {
+    --bs-card-color: var(--text);
+    --bs-card-bg: #fffafb;
+    --bs-card-border-color: var(--pink-border);
+    --bs-card-border-radius: 10px;
+}
+
+.list-group .list-group-item.route-choice {
+    color: var(--text);
+    background: #fdf1f3;
+    border: 1px solid var(--pink-border);
+    border-radius: 8px;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+}
+
+/* ===== Route timeline: paste at the bottom of Tracker.css ===== */
+
+/* react-bootstrap custom variants have no disabled colours by default */
+.btn-tracker {
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: var(--pink);
+    --bs-btn-disabled-border-color: var(--pink);
+}
+
+/* New Run, Add Choice, Add Chapter, empty state */
+.border-dashed {
+    border-style: dashed !important;
+}
+
+/* Pencil, trash and chevron buttons */
+.btn-icon {
+    --bs-btn-color: var(--muted);
+    --bs-btn-hover-color: var(--pink-dark);
+    --bs-btn-active-color: var(--pink-dark);
+}
+
+/* Slightly pinker than .route-ending */
+.card.route-chapter {
+    --bs-card-bg: #fbe9ed;
+}
+
+.list-group .list-group-item.route-choice--selected {
+    background: #f9dbe3;
+    border-color: #dc97ab;
+}
+
+.route-choice__icon {
+    color: var(--pink);
+}
+
+/* Timeline dot and connecting line */
+.route-timeline-item {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.route-timeline-item::before {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    left: 0.25rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #d5809a;
+}
+
+.route-timeline-item:has(+ .route-timeline-item)::after {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    bottom: -2rem;
+    left: calc(0.25rem + 6px);
+    width: 2px;
+    background: var(--pink-border);
+}

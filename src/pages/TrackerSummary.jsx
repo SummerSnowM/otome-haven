@@ -6,6 +6,8 @@ import { useAuth } from '@clerk/react';
 import { BASE_URL_DEV } from "../App";
 import axios from "axios";
 import GameHeader from '../components/collection/GameHeader';
+import RouteSuummary from "../components/tracker/RouteSummary";
+import RouteDescription from "../components/tracker/RouteDescription";
 
 export default function TrackerSummary() {
     const [cover, setCover] = useState("");
@@ -105,7 +107,11 @@ export default function TrackerSummary() {
                                     >
                                         {character.name}
 
-                                        {isLocked && <LockFill aria-label="Locked" />}
+                                        {isLocked ? (
+                                            <LockFill aria-label="Locked" />
+                                        ) : (
+                                            <Check2 aria-label="Completed" />
+                                        )}
                                     </Button>
                                 );
                             })}
@@ -124,6 +130,17 @@ export default function TrackerSummary() {
                             <span className="d-none d-sm-inline">Back to Tracker</span>
                         </Button>
                     </Stack>
+
+                    {/* Content on the left, checklist on the right (stacks below lg) */}
+                    <Row className="g-3 mb-3">
+                        <Col lg={7} xl={8}>
+                            {activeTab === "overall" ? (
+                                <RouteSuummary game={game.data[0]}/>
+                            ) : (
+                                <RouteDescription character={selectedCharacter} />
+                            )}
+                        </Col>
+                    </Row>
                 </>
             ) : (
                 <div className="text-center">
